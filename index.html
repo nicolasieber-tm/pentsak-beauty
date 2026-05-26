@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PENTSAK-BEAUTY – Wimpern, Maniküre & Pediküre in Basel</title>
+<meta name="description" content="Beauty Studio für Wimpernverlängerung, Maniküre und Pediküre in Basel. Termin online buchen." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --gold:#c9a24d;
+  --gold-soft:#d6b77a;
+  --brown:#44322D;
+  --brown-deep:#2a2320;
+  --ink:#1c1c1c;
+  --ink-2:#3a3a3a;
+  --cream:#f6f1ea;
+  --cream-2:#efe9e2;
+  --cream-3:#faf7f3;
+  --line:#e8dfd2;
+  --white:#ffffff;
+
+  --f-serif:"Cormorant Garamond", "Times New Roman", serif;
+  --f-sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --max:1200px;
+  --pad:clamp(20px, 5vw, 56px);
+  --radius:2px;
+  --shadow:0 30px 60px -30px rgba(44,35,32,.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-sans);
+  color:var(--ink);
+  background:var(--white);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+h1,h2,h3,h4{font-family:var(--f-serif);font-weight:500;letter-spacing:-.01em;color:var(--brown-deep)}
+h1{font-size:clamp(40px,7vw,84px);line-height:1.02}
+h2{font-size:clamp(32px,4.5vw,56px);line-height:1.08}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.eyebrow{
+  font-family:var(--f-sans);
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:11px;
+  font-weight:500;
+  color:var(--gold);
+}
+
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(64px,9vw,120px) 0}
+.section--cream{background:var(--cream)}
+.section--cream-2{background:var(--cream-2)}
+.section--dark{background:var(--brown-deep);color:#e6dfd6}
+.section--dark h2,.section--dark h3{color:#f3ebde}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 30px;
+  font-family:var(--f-sans);font-weight:500;font-size:14px;
+  letter-spacing:.14em;text-transform:uppercase;
+  border-radius:var(--radius);
+  transition:all .25s ease;
+  min-height:48px;
+  white-space:nowrap;
+}
+.btn--primary{background:var(--brown);color:#fff}
+.btn--primary:hover{background:var(--brown-deep)}
+.btn--gold{background:var(--gold);color:#fff}
+.btn--gold:hover{background:#b48f3e}
+.btn--ghost{border:1px solid var(--brown);color:var(--brown);background:transparent}
+.btn--ghost:hover{background:var(--brown);color:#fff}
+.btn--ghost-light{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn--ghost-light:hover{background:#fff;color:var(--brown-deep)}
+.btn--link{
+  padding:0;text-transform:uppercase;letter-spacing:.2em;font-size:12px;
+  color:var(--brown);border-bottom:1px solid var(--gold);padding-bottom:4px;
+  background:none;border-radius:0;min-height:auto;
+}
+.btn--link:hover{color:var(--gold)}
+
+/* ============ HEADER ============ */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(232,223,210,.6);
+  transition:transform .3s ease;
+}
+.header__row{
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+.header__logo{
+  font-family:var(--f-serif);font-size:22px;letter-spacing:.18em;
+  color:var(--brown-deep);font-weight:500;
+}
+.header__logo span{color:var(--gold);font-style:italic}
+.nav{display:flex;gap:36px;align-items:center}
+.nav a{
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  color:var(--ink-2);position:relative;padding:6px 0;
+}
+.nav a:hover{color:var(--brown)}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s ease;
+}
+.nav a:hover::after{transform:scaleX(1)}
+.header__cta{display:inline-flex}
+.header__cta .btn{padding:12px 22px;min-height:42px;font-size:12px}
+
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.burger span{width:22px;height:1px;background:var(--brown-deep);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--brown-deep)}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+
+@media (max-width:880px){
+  .nav{
+    position:fixed;inset:72px 0 0 0;background:var(--cream);
+    flex-direction:column;justify-content:center;align-items:center;gap:28px;
+    transform:translateX(100%);transition:transform .3s ease;
+    padding:40px;
+  }
+  .nav.is-open{transform:translateX(0)}
+  .nav a{font-size:18px}
+  .burger{display:inline-flex}
+  .header__cta{display:none}
+}
+
+/* ============ HERO ============ */
+.hero{
+  padding-top:72px;
+  background:linear-gradient(180deg, var(--cream) 0%, var(--cream-3) 100%);
+  position:relative;overflow:hidden;
+}
+.hero__inner{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);
+  align-items:center;
+  padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,120px);
+}
+.hero__copy .eyebrow{margin-bottom:24px;display:inline-block}
+.hero__title{margin-bottom:24px}
+.hero__title em{font-style:italic;color:var(--gold)}
+.hero__sub{
+  font-family:var(--f-serif);font-size:clamp(18px,2vw,22px);
+  color:var(--ink-2);line-height:1.5;margin-bottom:40px;max-width:520px;
+}
+.hero__actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.hero__meta{
+  display:flex;gap:clamp(20px,4vw,48px);
+  padding-top:32px;border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.hero__meta-item{display:flex;flex-direction:column;gap:4px}
+.hero__meta-item strong{
+  font-family:var(--f-serif);font-size:32px;color:var(--brown-deep);font-weight:500;
+}
+.hero__meta-item span{
+  font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2);
+}
+.hero__visual{position:relative}
+.hero__img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;
+  border-radius:2px;box-shadow:var(--shadow);
+}
+
+@media (max-width:880px){
+  .hero__inner{grid-template-columns:1fr;text-align:left}
+  .hero__visual{order:-1}
+  .hero__img{aspect-ratio:16/10}
+}
+
+/* ============ SERVICES ============ */
+.section-head{text-align:center;max-width:680px;margin:0 auto clamp(48px,6vw,72px)}
+.section-head .eyebrow{margin-bottom:16px;display:inline-block}
+.section-head h2{margin-bottom:16px}
+.section-head p{color:var(--ink-2);font-size:17px;max-width:520px;margin:0 auto}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,32px)}
+.service{
+  background:#fff;display:flex;flex-direction:column;
+  border:1px solid var(--line);transition:transform .35s ease, box-shadow .35s ease;
+}
+.service:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.service__img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.service__body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.service__num{
+  font-family:var(--f-serif);font-style:italic;color:var(--gold);font-size:18px;
+}
+.service__body h3{margin-bottom:6px}
+.service__body p{color:var(--ink-2);font-size:15px;flex:1}
+.service__cta{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+  color:var(--brown);margin-top:8px;
+}
+.service__cta::after{content:"→";color:var(--gold);transition:transform .25s ease}
+.service__cta:hover::after{transform:translateX(4px)}
+
+@media (max-width:880px){.services{grid-template-columns:1fr}}
+
+/* ============ ABOUT ============ */
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about__visual{position:relative;isolation:isolate}
+.about__img{width:100%;aspect-ratio:3/4;object-fit:cover;position:relative;z-index:1}
+.about__visual::before{
+  content:"";position:absolute;inset:24px -24px -24px 24px;
+  border:1px solid var(--gold);z-index:0;
+}
+.about__copy .eyebrow{margin-bottom:20px;display:inline-block}
+.about__copy h2{margin-bottom:8px}
+.about__copy h2 em{font-style:italic;color:var(--gold)}
+.about__sig{
+  font-family:var(--f-serif);font-style:italic;font-size:22px;color:var(--gold);
+  margin-bottom:28px;
+}
+.about__copy p{color:var(--ink-2);margin-bottom:16px;font-size:16px}
+.about__values{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  margin-top:36px;padding-top:32px;border-top:1px solid var(--line);
+}
+.about__value{font-size:13px;letter-spacing:.04em}
+.about__value strong{display:block;font-family:var(--f-serif);font-size:18px;color:var(--brown-deep);margin-bottom:2px;letter-spacing:0}
+
+@media (max-width:880px){
+  .about{grid-template-columns:1fr}
+  .about__visual::before{inset:16px -16px -16px 16px}
+  .about__values{grid-template-columns:1fr}
+}
+
+/* ============ PRICES (Tabs + Cards) ============ */
+.price-tabs{
+  display:flex;justify-content:center;gap:8px;margin-bottom:40px;
+  flex-wrap:wrap;
+}
+.price-tab{
+  padding:14px 28px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:500;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+  cursor:pointer;transition:all .25s ease;min-height:48px;
+  font-family:var(--f-sans);
+}
+.price-tab:hover{border-color:var(--gold);color:var(--brown)}
+.price-tab.is-active{background:var(--brown-deep);color:#fff;border-color:var(--brown-deep)}
+.price-tab em{font-style:italic;color:var(--gold);margin-left:6px;font-size:12px}
+.price-tab.is-active em{color:var(--gold-soft)}
+
+.price-panels{position:relative}
+.price-panel{display:none}
+.price-panel.is-active{display:block;animation:fade .35s ease}
+
+.price-cards{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  margin-bottom:24px;
+}
+.price-card{
+  background:#fff;border:1px solid var(--line);padding:24px 22px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:all .25s ease;position:relative;
+}
+.price-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+.price-card__tag{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;
+}
+.price-card__title{
+  font-family:var(--f-serif);font-size:22px;color:var(--brown-deep);font-weight:500;line-height:1.15;
+}
+.price-card__hint{font-size:13px;color:var(--ink-2);min-height:36px}
+.price-card__main{
+  display:flex;align-items:baseline;gap:8px;
+  padding-top:14px;border-top:1px solid var(--line);
+}
+.price-card__main small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.price-card__main strong{
+  font-family:var(--f-serif);font-size:32px;color:var(--brown-deep);font-weight:500;line-height:1;
+}
+.price-card__sub{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--ink-2);margin-top:4px;line-height:1.4}
+.price-card__sub > span{
+  font-family:var(--f-sans);font-size:11px;color:var(--ink-2);font-weight:400;
+  letter-spacing:.04em;
+}
+.price-card__sub > span > span{
+  display:block;color:var(--brown-deep);font-family:var(--f-serif);font-size:16px;font-weight:500;margin-top:2px;
+  letter-spacing:0;
+}
+
+/* Extras row */
+.price-extras{
+  background:#fff;border:1px solid var(--line);padding:24px clamp(20px,3vw,32px);
+  display:grid;grid-template-columns:auto 1fr;gap:16px 32px;align-items:start;
+}
+.price-extras__title{
+  font-family:var(--f-serif);font-size:20px;color:var(--brown-deep);
+  display:flex;flex-direction:column;gap:4px;
+  padding-right:24px;border-right:1px solid var(--line);
+  min-width:140px;
+}
+.price-extras__title em{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-family:var(--f-sans);font-weight:600}
+.price-extras__list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 24px;
+}
+.price-extra{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;padding:6px 0}
+.price-extra > span{color:var(--ink-2);flex:1;min-width:0}
+.price-extra strong{
+  font-family:var(--f-serif);font-size:16px;color:var(--brown-deep);font-weight:500;
+  white-space:nowrap;flex-shrink:0;
+}
+.price-extra.is-addon strong{color:var(--gold)}
+
+.price-cta{text-align:center;margin-top:36px}
+
+@media (max-width:980px){
+  .price-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .price-cards{grid-template-columns:1fr}
+  .price-tab{padding:12px 18px;font-size:12px;letter-spacing:.12em}
+  .price-extras{grid-template-columns:1fr;gap:16px}
+  .price-extras__title{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px 0}
+}
+
+/* ============ BOOKING WIZARD ============ */
+.booking{position:relative;overflow:hidden}
+.booking__wrap{
+  max-width:880px;margin:0 auto;background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  scroll-margin-top:90px;
+}
+.booking__head{
+  padding:32px clamp(20px,3vw,40px);
+  border-bottom:1px solid var(--line);
+  text-align:center;
+}
+.booking__head h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+.booking__head p{color:var(--ink-2);font-size:15px}
+
+/* Steps progress */
+.steps{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px clamp(20px,3vw,40px);background:var(--cream-3);
+  border-bottom:1px solid var(--line);
+  gap:8px;
+}
+.step{
+  display:flex;align-items:center;gap:10px;flex:1;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a89c8a;
+  transition:color .3s ease;
+}
+.step__num{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid #d8cdb8;display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-serif);font-size:16px;background:#fff;color:#a89c8a;
+  flex-shrink:0;transition:all .3s ease;
+}
+.step.is-active{color:var(--brown)}
+.step.is-active .step__num{background:var(--brown);border-color:var(--brown);color:#fff}
+.step.is-done{color:var(--gold)}
+.step.is-done .step__num{background:var(--gold);border-color:var(--gold);color:#fff}
+.step__line{flex:1;height:1px;background:#d8cdb8;margin:0 4px}
+.step__label{display:inline-block}
+
+@media (max-width:640px){
+  .step__label{display:none}
+  .step{flex:0 0 auto}
+  .step__line{display:none}
+  .steps{justify-content:space-between}
+}
+
+/* Panels */
+.panel{display:none;padding:clamp(28px,4vw,48px)}
+.panel.is-active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel h3{margin-bottom:8px}
+.panel__hint{color:var(--ink-2);margin-bottom:28px;font-size:15px}
+
+/* Category cards */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{
+  border:1px solid var(--line);padding:24px 20px;text-align:center;background:#fff;
+  cursor:pointer;transition:all .25s ease;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  min-height:200px;justify-content:center;
+}
+.cat:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cat.is-selected{border-color:var(--brown);background:var(--cream-3)}
+.cat__icon{
+  width:56px;height:56px;border-radius:50%;background:var(--cream-2);
+  display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--brown);
+}
+.cat h4{font-family:var(--f-serif);font-size:22px;color:var(--brown-deep)}
+.cat p{font-size:13px;color:var(--ink-2)}
+@media (max-width:640px){.cat-grid{grid-template-columns:1fr}.cat{min-height:auto;flex-direction:row;text-align:left}}
+
+/* Service list */
+.svc-group{margin-bottom:24px}
+.svc-group__title{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:12px;font-weight:600;
+}
+.svc{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:14px 18px;border:1px solid var(--line);margin-bottom:8px;
+  cursor:pointer;transition:all .2s ease;background:#fff;
+  min-height:56px;
+}
+.svc:hover{border-color:var(--gold);background:var(--cream-3)}
+.svc.is-selected{border-color:var(--brown);background:var(--cream-2)}
+.svc__name{font-size:15px;color:var(--ink)}
+.svc__name small{display:block;color:var(--ink-2);font-size:12px;margin-top:2px}
+.svc__price{font-family:var(--f-serif);font-size:18px;color:var(--brown-deep);font-weight:500;white-space:nowrap}
+
+/* Calendar */
+.cal-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+@media (max-width:720px){.cal-wrap{grid-template-columns:1fr}}
+.cal{background:#fff;border:1px solid var(--line);padding:20px}
+.cal__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cal__title{font-family:var(--f-serif);font-size:20px;color:var(--brown-deep)}
+.cal__nav{display:flex;gap:4px}
+.cal__nav button{
+  width:36px;height:36px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;color:var(--brown);transition:all .2s ease;
+}
+.cal__nav button:hover{background:var(--cream-2)}
+.cal__weekdays{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;
+}
+.cal__weekday{
+  text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:#a89c8a;padding:6px 0;
+}
+.cal__days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal__day{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--ink);background:#fff;border:1px solid transparent;
+  cursor:pointer;transition:all .2s ease;font-family:var(--f-sans);
+}
+.cal__day:hover{background:var(--cream-2)}
+.cal__day.is-other{color:#d6cebd;cursor:default}
+.cal__day.is-other:hover{background:transparent}
+.cal__day.is-disabled{color:#d6cebd;cursor:not-allowed;text-decoration:line-through}
+.cal__day.is-disabled:hover{background:transparent}
+.cal__day.is-selected{background:var(--brown);color:#fff;border-color:var(--brown)}
+.cal__day.is-today{font-weight:600;color:var(--gold)}
+
+.times{background:var(--cream-3);padding:20px;border:1px solid var(--line)}
+.times__title{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;font-weight:600;
+}
+.times__date{font-family:var(--f-serif);font-size:18px;color:var(--brown-deep);margin-bottom:16px}
+.times__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time{
+  padding:10px 6px;text-align:center;background:#fff;
+  border:1px solid var(--line);font-size:14px;color:var(--ink);
+  cursor:pointer;transition:all .2s ease;
+  min-height:44px;display:flex;align-items:center;justify-content:center;
+}
+.time:hover{border-color:var(--gold)}
+.time.is-selected{background:var(--brown);color:#fff;border-color:var(--brown)}
+.time.is-disabled{color:#d6cebd;cursor:not-allowed;background:transparent}
+
+/* Form */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.field input,.field textarea{
+  padding:14px 16px;border:1px solid var(--line);background:#fff;
+  font-family:var(--f-sans);font-size:15px;color:var(--ink);
+  transition:border-color .2s ease;min-height:48px;border-radius:0;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--brown)}
+.field textarea{min-height:100px;resize:vertical}
+@media (max-width:640px){.form{grid-template-columns:1fr}}
+
+.summary{
+  background:var(--cream-3);padding:20px;border:1px solid var(--line);
+  margin-bottom:24px;
+}
+.summary__title{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:10px;font-weight:600;
+}
+.summary__row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.summary__row:last-child{border:0}
+.summary__row strong{font-family:var(--f-serif);color:var(--brown-deep);font-size:16px;font-weight:500}
+
+/* Wizard nav */
+.wizard-nav{
+  display:flex;justify-content:space-between;gap:12px;margin-top:32px;
+  flex-wrap:wrap;
+}
+.wizard-nav .btn--ghost{min-width:120px}
+.wizard-nav .btn--primary,.wizard-nav .btn--gold{min-width:180px}
+
+/* Success */
+.success{text-align:center;padding:20px 0}
+.success__check{
+  width:72px;height:72px;border-radius:50%;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+  color:#fff;font-size:32px;
+}
+.success h3{margin-bottom:12px}
+.success p{color:var(--ink-2);max-width:480px;margin:0 auto 24px}
+
+.preview-note{
+  background:#fff8e6;border:1px dashed #d8b96a;color:#7a5a1a;
+  padding:12px 16px;font-size:13px;text-align:center;
+  margin:0 clamp(20px,3vw,40px) 24px;
+}
+
+/* ============ INSTAGRAM ============ */
+.ig-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:32px;
+  margin-bottom:clamp(32px,4vw,48px);flex-wrap:wrap;
+}
+.ig-head__copy{max-width:560px}
+.ig-head__copy .eyebrow{margin-bottom:12px;display:inline-block}
+.ig-head__copy h2{margin-bottom:12px}
+.ig-head__handle{
+  font-family:var(--f-serif);font-style:italic;color:var(--gold);
+  font-size:22px;margin-bottom:8px;
+}
+.ig-head__sub{color:var(--ink-2);font-size:16px}
+.ig-head__cta{flex-shrink:0}
+
+.ig-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.8vw,10px);
+}
+.ig-tile{
+  aspect-ratio:1;position:relative;overflow:hidden;
+  background:var(--brown-deep);display:block;
+}
+.ig-tile img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.6,.2,1);
+}
+.ig-tile:hover img{transform:scale(1.07)}
+.ig-tile__overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(42,35,32,0) 40%, rgba(42,35,32,.65) 100%);
+  opacity:0;transition:opacity .35s ease;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:14px;color:#fff;
+}
+.ig-tile:hover .ig-tile__overlay{opacity:1}
+.ig-tile__heart{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;letter-spacing:.08em;
+}
+.ig-tile__icon{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+.ig-tile__icon svg{width:14px;height:14px;fill:#fff}
+
+@media (max-width:880px){
+  .ig-grid{grid-template-columns:repeat(2,1fr)}
+  .ig-head{align-items:flex-start}
+}
+@media (max-width:560px){
+  .ig-head__cta{width:100%}
+  .ig-head__cta .btn{width:100%}
+}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:32px}
+.contact-block .eyebrow{display:block;margin-bottom:8px}
+.contact-block p,.contact-block a{
+  font-family:var(--f-serif);font-size:22px;color:var(--brown-deep);line-height:1.4;
+}
+.contact-block a:hover{color:var(--gold)}
+.map{
+  width:100%;aspect-ratio:4/3;background:var(--cream-2);
+  border:1px solid var(--line);overflow:hidden;
+}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.4) contrast(.95)}
+@media (max-width:880px){.contact-grid{grid-template-columns:1fr}}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--brown-deep);color:#cdc3b6;padding:56px 0 32px}
+.footer__top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;
+  padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.footer__brand{font-family:var(--f-serif);font-size:24px;letter-spacing:.18em;color:#fff;margin-bottom:12px}
+.footer__brand span{color:var(--gold);font-style:italic}
+.footer__about{font-size:14px;color:#a8a094;max-width:380px}
+.footer__col h4{
+  font-family:var(--f-sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;margin-bottom:16px;font-weight:600;
+}
+.footer__col a{display:block;padding:6px 0;font-size:14px;color:#cdc3b6}
+.footer__col a:hover{color:var(--gold)}
+.footer__bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;font-size:12px;color:#8a7f70;letter-spacing:.04em;
+  flex-wrap:wrap;gap:12px;
+}
+.footer__bottom a{color:#8a7f70}
+.footer__bottom a:hover{color:var(--gold)}
+.footer__socials{display:flex;gap:14px}
+.footer__socials a{
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  color:#cdc3b6;transition:all .25s ease;
+}
+.footer__socials a:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+@media (max-width:880px){.footer__top{grid-template-columns:1fr;gap:24px}}
+
+/* ============ MOBILE STICKY CTA ============ */
+.sticky-cta{
+  display:none;
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:40;
+}
+.sticky-cta .btn{width:100%;background:var(--brown);color:#fff;box-shadow:0 10px 30px rgba(44,35,32,.3)}
+@media (max-width:880px){.sticky-cta{display:block}}
+@media (max-width:880px){body{padding-bottom:80px}}
+
+/* ============ A11Y ============ */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ============ MARK FOR REDESIGN PREVIEW ============ */
+.demo-banner{
+  background:var(--brown-deep);color:#e6dfd6;text-align:center;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 16px;font-weight:500;
+}
+.demo-banner span{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">Redesign-Skizze <span>·</span> Pentsak-Beauty <span>·</span> Buchung als Vorschau (keine Daten werden gespeichert)</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="top">
+  <div class="container header__row">
+    <a href="#top" class="header__logo">PENTSAK<span>·</span>BEAUTY</a>
+    <nav class="nav" id="nav">
+      <a href="#services">Angebot</a>
+      <a href="#about">Über mich</a>
+      <a href="#instagram">Galerie</a>
+      <a href="#prices">Preise</a>
+      <a href="#booking">Termin</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+    <a href="#booking" class="btn btn--gold header__cta">Termin buchen</a>
+    <button class="burger" id="burger" aria-label="Menü"><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow">Beauty Studio · Basel</span>
+      <h1 class="hero__title">Wimpern, Maniküre &amp; <em>Pediküre</em>.</h1>
+      <p class="hero__sub">Beauty Studio für Wimpernverlängerung, Maniküre und Pediküre in Basel und Umgebung. Sanfte Pflege mit hochwertigen Materialien und individueller Anpassung.</p>
+      <div class="hero__actions">
+        <a href="#booking" class="btn btn--primary">Termin online buchen</a>
+        <a href="#services" class="btn btn--ghost">Behandlungen ansehen</a>
+      </div>
+      <div class="hero__meta">
+        <div class="hero__meta-item">
+          <strong>8+</strong><span>Jahre Wimpern</span>
+        </div>
+        <div class="hero__meta-item">
+          <strong>14+</strong><span>Jahre Maniküre / Pediküre</span>
+        </div>
+        <div class="hero__meta-item">
+          <strong>Basel</strong><span>Landskronstrasse 34</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img class="hero__img" src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Beauty Studio Interieur – Pentsak Beauty Basel" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section section--cream" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Angebot</span>
+      <h2>Drei Behandlungen,<br>eine Handschrift.</h2>
+      <p>Jede Behandlung erfolgt mit grösster Sorgfalt für Ihre Sicherheit und Ihr Wohlbefinden.</p>
+    </div>
+
+    <div class="services">
+      <article class="service">
+        <img class="service__img" src="https://pentsak-beauty.ch/wp-content/uploads/2026/03/IMG_0458.jpeg" alt="Wimpernverlängerung">
+        <div class="service__body">
+          <span class="service__num">01 · Wimpern</span>
+          <h3>Wimpernverlängerung &amp; Lifting</h3>
+          <p>Natürliche Wimpernverlängerung und ‑lifting für perfekten Schwung. Sanfte Pflege mit hochwertigen Produkten, individuell angepasst an Ihren Augenstil und hautverträgliche Materialien.</p>
+          <a href="#prices" class="service__cta">Preise &amp; Techniken</a>
+        </div>
+      </article>
+
+      <article class="service">
+        <img class="service__img" src="https://pentsak-beauty.ch/wp-content/uploads/2026/01/23416A85-D73C-48C9-A4EF-35EBD494B80C-1.png" alt="Maniküre">
+        <div class="service__body">
+          <span class="service__num">02 · Maniküre</span>
+          <h3>Maniküre &amp; Nagelmodellage</h3>
+          <p>Sanfte Pflege für Nägel und Nagelhaut, perfekte Form und sorgfältige Politur. Ideal für die tägliche Pflege und ein natürliches, gepflegtes Aussehen.</p>
+          <a href="#prices" class="service__cta">Preise &amp; Techniken</a>
+        </div>
+      </article>
+
+      <article class="service">
+        <img class="service__img" src="https://pentsak-beauty.ch/wp-content/uploads/2026/02/5BEFBC4D-2F06-482B-89E7-C620102A1794.png" alt="Pediküre">
+        <div class="service__body">
+          <span class="service__num">03 · Pediküre</span>
+          <h3>Klassische &amp; Smart-Pediküre</h3>
+          <p>Professionelle Pediküre mit individuellem Ansatz, strikter Einhaltung der Hygienestandards und der Verwendung hochwertiger Materialien.</p>
+          <a href="#prices" class="service__cta">Preise &amp; Techniken</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about__visual">
+      <img class="about__img" src="https://pentsak-beauty.ch/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-07-at-19.57.21-1-768x1001.jpeg" alt="Irina Pentsak">
+    </div>
+    <div class="about__copy">
+      <span class="eyebrow">Über mich</span>
+      <h2>Hallo! Ich bin <em>Irina Pentsak</em>.</h2>
+      <p class="about__sig">– Beauty Studio · Basel</p>
+      <p>Ich kreiere Schönheit und Selbstvertrauen, indem ich Erfahrung und Professionalität in der Arbeit mit Wimpern, Nägeln und Pediküre vereine. Mit über 8 Jahren Erfahrung im Bereich Wimpernverlängerung perfektioniere ich den Blick meiner Kundinnen in meinem Beauty Studio in der Region Basel und setze dabei ausschliesslich hochwertige Materialien und moderne Techniken ein, damit das Ergebnis natürlich und elegant wirkt.</p>
+      <p>Seit mehr als 14 Jahren beschäftige ich mich mit Maniküre und Pediküre. Ich gestalte anspruchsvolle Nageldesigns und biete sowohl klassische als auch Smart-Pediküre an, wobei Komfort und Fürsorge für meine Kundinnen stets im Vordergrund stehen.</p>
+      <p>Mein Ansatz verbindet Professionalität, individuellen Stil und Liebe zum Detail.</p>
+
+      <div class="about__values">
+        <div class="about__value">
+          <strong>Hochwertige</strong>Materialien &amp; Technik
+        </div>
+        <div class="about__value">
+          <strong>Individuelle</strong>Anpassung pro Kundin
+        </div>
+        <div class="about__value">
+          <strong>Hygiene-</strong>standards strikt eingehalten
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="section" id="instagram" style="background:var(--cream-3)">
+  <div class="container">
+    <div class="ig-head">
+      <div class="ig-head__copy">
+        <span class="eyebrow">Instagram</span>
+        <h2>Aktuelle Arbeiten auf <em style="font-style:italic;color:var(--gold)">Instagram</em>.</h2>
+        <p class="ig-head__handle">@pentsak_beauty</p>
+        <p class="ig-head__sub">Ein Einblick in mein Studio – frische Wimpern-Sets, Maniküren und Lieblingsdesigns. Folgen Sie für mehr Updates.</p>
+      </div>
+      <div class="ig-head__cta">
+        <a href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/>
+          </svg>
+          Auf Instagram folgen
+        </a>
+      </div>
+    </div>
+
+    <div class="ig-grid">
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/03/D3E49D05-ABF0-4498-9A9C-82B6762C0CA1.png" alt="Studio Atmosphäre">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Wimpern</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/03/IMG_0955.jpeg" alt="Wimpernverlängerung close-up">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Wimpern</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/02/85CFD25B-8BBA-4D2B-B6ED-F637ECB4631A.png" alt="Nude Maniküre">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Maniküre</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/03/C239B9D6-400F-49FB-9A9C-29A7282C5B1F.png" alt="Burgunder French Maniküre">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ French</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/03/IMG_0458.jpeg" alt="Wimpernverlängerung">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Wimpern</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/02/75831551-AA20-48A0-8227-F01CB642A2D8.png" alt="Pink Maniküre mit Goldring">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Maniküre</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/03/B1D0E7D2-3A4D-4025-8A5C-C74BB305EB63.png" alt="Pearl Pink Maniküre">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Maniküre</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="ig-tile" href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram Post">
+        <img src="https://pentsak-beauty.ch/wp-content/uploads/2026/02/IMG_3858.jpeg" alt="Schwarze Glitter Nägel">
+        <div class="ig-tile__overlay">
+          <span class="ig-tile__heart">♥ Nail-Art</span>
+          <span class="ig-tile__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23C21.83 8.4 21.85 8.78 21.85 12s-.02 3.6-.08 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.6 2.15 15.22 2.15 12s.02-3.6.08-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.17 8.78 2.15 12 2.15M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICES ============ -->
+<section class="section section--cream-2" id="prices">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Preisliste</span>
+      <h2>Transparente Preise.</h2>
+      <p>Alle Preise in Schweizer Franken. Wählen Sie eine Kategorie für die Details.</p>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="price-tabs" role="tablist">
+      <button class="price-tab is-active" data-price-tab="wimpern" role="tab">Wimpern <em>ab 10 CHF</em></button>
+      <button class="price-tab" data-price-tab="manikuere" role="tab">Maniküre <em>ab 2 CHF</em></button>
+      <button class="price-tab" data-price-tab="pedikuere" role="tab">Pediküre <em>ab 40 CHF</em></button>
+    </div>
+
+    <!-- Panels -->
+    <div class="price-panels">
+
+      <!-- WIMPERN -->
+      <div class="price-panel is-active" data-price-panel="wimpern">
+        <div class="price-cards">
+          <div class="price-card">
+            <span class="price-card__tag">1:1 Technik</span>
+            <div class="price-card__title">Klassisch &amp; natürlich</div>
+            <p class="price-card__hint">Eine Extension pro Naturwimper.</p>
+            <div class="price-card__main"><small>Erstbehandlung</small><strong>125</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>Auffüllung 3. Wo.<br><span>65 CHF</span></span><span style="text-align:right">Auffüllung 4. Wo.<br><span>75 CHF</span></span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">2D Technik</span>
+            <div class="price-card__title">Mehr Volumen</div>
+            <p class="price-card__hint">Zwei Extensions pro Naturwimper.</p>
+            <div class="price-card__main"><small>Erstbehandlung</small><strong>145</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>Auffüllung 3. Wo.<br><span>79 CHF</span></span><span style="text-align:right">Auffüllung 4. Wo.<br><span>89 CHF</span></span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">3D Technik</span>
+            <div class="price-card__title">Vollere Wimpern</div>
+            <p class="price-card__hint">Drei Extensions pro Naturwimper.</p>
+            <div class="price-card__main"><small>Erstbehandlung</small><strong>159</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>Auffüllung 3. Wo.<br><span>85 CHF</span></span><span style="text-align:right">Auffüllung 4. Wo.<br><span>95 CHF</span></span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">4–6D Technik</span>
+            <div class="price-card__title">Maximales Volumen</div>
+            <p class="price-card__hint">Bis zu sechs Extensions pro Wimper.</p>
+            <div class="price-card__main"><small>Erstbehandlung</small><strong>195</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>Auffüllung 3. Wo.<br><span>95 CHF</span></span><span style="text-align:right">Auffüllung 4. Wo.<br><span>105 CHF</span></span></div>
+          </div>
+        </div>
+
+        <div class="price-extras">
+          <div class="price-extras__title">Weitere<em>Leistungen</em></div>
+          <div class="price-extras__list">
+            <div class="price-extra"><span>Wimpernentfernung</span><strong>40 CHF</strong></div>
+            <div class="price-extra"><span>Wimpernlaminierung</span><strong>72 CHF</strong></div>
+            <div class="price-extra"><span>Wimpern färben</span><strong>10 CHF</strong></div>
+            <div class="price-extra"><span>Augenbrauen zupfen</span><strong>12 CHF</strong></div>
+            <div class="price-extra"><span>Augenbrauen färben</span><strong>15 CHF</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANIKÜRE -->
+      <div class="price-panel" data-price-panel="manikuere">
+        <div class="price-cards">
+          <div class="price-card">
+            <span class="price-card__tag">Modellage</span>
+            <div class="price-card__title">Mit Verlängerung</div>
+            <p class="price-card__hint">Nagelneumodellage inkl. Verlängerung.</p>
+            <div class="price-card__main"><small>Behandlung</small><strong>110</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>Auffüllung (Gel)<br><span>75 CHF</span></span><span style="text-align:right">Fremdarbeit<br><span>80 CHF</span></span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">Modellage</span>
+            <div class="price-card__title">Ohne Verlängerung</div>
+            <p class="price-card__hint">Naturlänge mit Modellage.</p>
+            <div class="price-card__main"><small>Behandlung</small><strong>90</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>Naturnagel-<br>verstärkung<br><span>70 CHF</span></span><span style="text-align:right">Ablösung<br>+ Maniküre<br><span>55 CHF</span></span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">Maniküre</span>
+            <div class="price-card__title">Classic Pflege</div>
+            <p class="price-card__hint">Sanft, klassisch, mit oder ohne Lack.</p>
+            <div class="price-card__main"><small>ab</small><strong>49</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>mit Lack<br><span>55 CHF</span></span><span style="text-align:right">UV-Lack<br><span>70 CHF</span></span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">Nail-Art</span>
+            <div class="price-card__title">Designs &amp; Details</div>
+            <p class="price-card__hint">Pro Nagel kalkuliert, French als Option.</p>
+            <div class="price-card__main"><small>ab</small><strong>2</strong><small>CHF / Nagel</small></div>
+            <div class="price-card__sub"><span>mit French<br><span>+ 12 CHF</span></span><span style="text-align:right">Reparatur<br><span>10 CHF</span></span></div>
+          </div>
+        </div>
+
+        <div class="price-extras">
+          <div class="price-extras__title">Zusatz<em>Leistungen</em></div>
+          <div class="price-extras__list">
+            <div class="price-extra"><span>Paraffinbad</span><strong>30 CHF</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEDIKÜRE -->
+      <div class="price-panel" data-price-panel="pedikuere">
+        <div class="price-cards" style="grid-template-columns:repeat(4,1fr)">
+          <div class="price-card">
+            <span class="price-card__tag">Fusspflege</span>
+            <div class="price-card__title">Classic</div>
+            <p class="price-card__hint">Klassische Pediküre mit Pflege.</p>
+            <div class="price-card__main"><small>ab</small><strong>60</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>&nbsp;</span><span style="text-align:right">&nbsp;</span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">Fusspflege</span>
+            <div class="price-card__title">Premium</div>
+            <p class="price-card__hint">Erweiterte Pflege &amp; mehr Komfort.</p>
+            <div class="price-card__main"><small>ab</small><strong>85</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>&nbsp;</span><span style="text-align:right">&nbsp;</span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">Smart</span>
+            <div class="price-card__title">Smart ohne Lack</div>
+            <p class="price-card__hint">Trockene Smart-Technik ohne Wasser.</p>
+            <div class="price-card__main"><small>ab</small><strong>75</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>&nbsp;</span><span style="text-align:right">&nbsp;</span></div>
+          </div>
+          <div class="price-card">
+            <span class="price-card__tag">Smart</span>
+            <div class="price-card__title">Smart Premium</div>
+            <p class="price-card__hint">Höchster Komfort &amp; Premium-Pflege.</p>
+            <div class="price-card__main"><small>ab</small><strong>95</strong><small>CHF</small></div>
+            <div class="price-card__sub"><span>&nbsp;</span><span style="text-align:right">&nbsp;</span></div>
+          </div>
+        </div>
+
+        <div class="price-extras">
+          <div class="price-extras__title">Lack &amp; Extras<em>Aufpreise</em></div>
+          <div class="price-extras__list">
+            <div class="price-extra is-addon"><span>mit normalem Lack</span><strong>+ 10 CHF</strong></div>
+            <div class="price-extra is-addon"><span>mit UV-Lack</span><strong>+ 15 CHF</strong></div>
+            <div class="price-extra is-addon"><span>mit French</span><strong>+ 20 CHF</strong></div>
+            <div class="price-extra"><span>Paraffinbad</span><strong>40 CHF</strong></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="price-cta">
+      <a href="#booking" class="btn btn--gold">Jetzt Termin buchen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING WIZARD ============ -->
+<section class="section section--cream booking" id="booking">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Online-Terminbuchung</span>
+      <h2>In vier Schritten zum Termin.</h2>
+      <p>Wählen Sie Ihre Behandlung, Datum und Uhrzeit – schnell und unverbindlich.</p>
+    </div>
+
+    <div class="booking__wrap" id="wizard">
+      <div class="preview-note">
+        <strong>Demo-Vorschau:</strong> Eingaben werden nicht gespeichert · keine echte Terminreservation
+      </div>
+
+      <!-- Progress -->
+      <div class="steps">
+        <div class="step is-active" data-step-indicator="1"><div class="step__num">1</div><span class="step__label">Behandlung</span></div>
+        <div class="step__line"></div>
+        <div class="step" data-step-indicator="2"><div class="step__num">2</div><span class="step__label">Leistung</span></div>
+        <div class="step__line"></div>
+        <div class="step" data-step-indicator="3"><div class="step__num">3</div><span class="step__label">Termin</span></div>
+        <div class="step__line"></div>
+        <div class="step" data-step-indicator="4"><div class="step__num">4</div><span class="step__label">Kontakt</span></div>
+      </div>
+
+      <!-- STEP 1: Category -->
+      <div class="panel is-active" data-panel="1">
+        <h3>Welche Behandlung wünschen Sie?</h3>
+        <p class="panel__hint">Wählen Sie eine Kategorie, um die passenden Leistungen zu sehen.</p>
+
+        <div class="cat-grid">
+          <div class="cat" data-cat="wimpern">
+            <div class="cat__icon">✦</div>
+            <h4>Wimpern</h4>
+            <p>Verlängerung · Lifting · Färben</p>
+          </div>
+          <div class="cat" data-cat="manikuere">
+            <div class="cat__icon">◇</div>
+            <h4>Maniküre</h4>
+            <p>Pflege · Modellage · Nail-Art</p>
+          </div>
+          <div class="cat" data-cat="pedikuere">
+            <div class="cat__icon">❀</div>
+            <h4>Pediküre</h4>
+            <p>Classic · Smart · Premium</p>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <span></span>
+          <button class="btn btn--primary" id="next-1" disabled style="opacity:.4">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Service -->
+      <div class="panel" data-panel="2">
+        <h3>Welche Leistung genau?</h3>
+        <p class="panel__hint" id="svc-hint">Wählen Sie Ihre Behandlung mit Preis.</p>
+
+        <div id="svc-list"></div>
+
+        <div class="wizard-nav">
+          <button class="btn btn--ghost" data-prev>← Zurück</button>
+          <button class="btn btn--primary" id="next-2" disabled style="opacity:.4">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Date + Time -->
+      <div class="panel" data-panel="3">
+        <h3>Datum &amp; Uhrzeit</h3>
+        <p class="panel__hint">Wählen Sie einen verfügbaren Termin.</p>
+
+        <div class="cal-wrap">
+          <div class="cal">
+            <div class="cal__head">
+              <div class="cal__title" id="cal-title">—</div>
+              <div class="cal__nav">
+                <button id="cal-prev" aria-label="Zurück">‹</button>
+                <button id="cal-next" aria-label="Vor">›</button>
+              </div>
+            </div>
+            <div class="cal__weekdays">
+              <div class="cal__weekday">Mo</div><div class="cal__weekday">Di</div><div class="cal__weekday">Mi</div>
+              <div class="cal__weekday">Do</div><div class="cal__weekday">Fr</div><div class="cal__weekday">Sa</div><div class="cal__weekday">So</div>
+            </div>
+            <div class="cal__days" id="cal-days"></div>
+          </div>
+
+          <div class="times">
+            <div class="times__title">Verfügbare Zeiten</div>
+            <div class="times__date" id="times-date">Bitte Datum wählen</div>
+            <div class="times__grid" id="times-grid">
+              <span style="grid-column:1/-1;color:#a89c8a;font-size:13px">Wählen Sie zuerst ein Datum links.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button class="btn btn--ghost" data-prev>← Zurück</button>
+          <button class="btn btn--primary" id="next-3" disabled style="opacity:.4">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Contact + Summary -->
+      <div class="panel" data-panel="4">
+        <h3>Ihre Kontaktdaten</h3>
+        <p class="panel__hint">Damit Irina sich bei Ihnen melden kann.</p>
+
+        <div class="summary">
+          <div class="summary__title">Zusammenfassung</div>
+          <div class="summary__row"><span>Behandlung</span><strong id="sum-cat">—</strong></div>
+          <div class="summary__row"><span>Leistung</span><strong id="sum-svc">—</strong></div>
+          <div class="summary__row"><span>Termin</span><strong id="sum-when">—</strong></div>
+          <div class="summary__row"><span>Preis</span><strong id="sum-price">—</strong></div>
+        </div>
+
+        <form class="form" id="contact-form" onsubmit="return false">
+          <div class="field"><label>Vorname *</label><input required name="first" autocomplete="given-name"></div>
+          <div class="field"><label>Nachname *</label><input required name="last" autocomplete="family-name"></div>
+          <div class="field"><label>E-Mail *</label><input required type="email" name="email" autocomplete="email"></div>
+          <div class="field"><label>Telefon *</label><input required type="tel" name="phone" autocomplete="tel"></div>
+          <div class="field full"><label>Nachricht (optional)</label><textarea name="msg" placeholder="Allergien, Wünsche, Anmerkungen ..."></textarea></div>
+        </form>
+
+        <div class="wizard-nav">
+          <button class="btn btn--ghost" data-prev>← Zurück</button>
+          <button class="btn btn--gold" id="confirm">Termin bestätigen</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Success -->
+      <div class="panel" data-panel="5">
+        <div class="success">
+          <div class="success__check">✓</div>
+          <h3>Anfrage erfasst.</h3>
+          <p>Vielen Dank! Im echten System würde Irina sich nun zur Bestätigung melden. <em>(Dies ist eine Vorschau – keine Daten wurden gespeichert.)</em></p>
+          <div class="summary" style="text-align:left;max-width:480px;margin:24px auto 0">
+            <div class="summary__title">Ihre Buchung</div>
+            <div class="summary__row"><span>Behandlung</span><strong id="sum2-cat">—</strong></div>
+            <div class="summary__row"><span>Leistung</span><strong id="sum2-svc">—</strong></div>
+            <div class="summary__row"><span>Termin</span><strong id="sum2-when">—</strong></div>
+            <div class="summary__row"><span>Preis</span><strong id="sum2-price">—</strong></div>
+          </div>
+          <div style="margin-top:32px">
+            <button class="btn btn--ghost" id="restart">Neue Buchung starten</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Kontakt</span>
+      <h2>So erreichen Sie mich.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block">
+          <span class="eyebrow">Adresse</span>
+          <p>Landskronstrasse 34<br>4056 Basel</p>
+        </div>
+        <div class="contact-block">
+          <span class="eyebrow">Telefon</span>
+          <p><a href="tel:+41774775266">+41 77 477 52 66</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="eyebrow">E-Mail</span>
+          <p><a href="mailto:info@pentsak-beauty.ch">info@pentsak-beauty.ch</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="eyebrow">Social</span>
+          <p>
+            <a href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener">@pentsak_beauty</a> · Instagram<br>
+            <a href="https://www.facebook.com/share/17cUKHTpWy/?mibextid=wwXIfr" target="_blank" rel="noopener">Pentsak Beauty</a> · Facebook
+          </p>
+        </div>
+        <div>
+          <a href="#booking" class="btn btn--primary">Termin online buchen</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=7.572%2C47.539%2C7.582%2C47.546&layer=mapnik&marker=47.5425%2C7.5775"
+          title="Standort Pentsak Beauty"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">PENTSAK<span>·</span>BEAUTY</div>
+        <p class="footer__about">Beauty Studio für Wimpernverlängerung, Maniküre und Pediküre in Basel. Inhaberin Irina Pentsak.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <a href="#services">Angebot</a>
+        <a href="#about">Über mich</a>
+        <a href="#prices">Preise</a>
+        <a href="#booking">Termin buchen</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+      <div class="footer__col">
+        <h4>Kontakt</h4>
+        <a href="tel:+41774775266">+41 77 477 52 66</a>
+        <a href="mailto:info@pentsak-beauty.ch">info@pentsak-beauty.ch</a>
+        <span style="display:block;padding:6px 0;font-size:14px">Landskronstrasse 34, 4056 Basel</span>
+        <div class="footer__socials" style="margin-top:14px">
+          <a href="https://www.instagram.com/pentsak_beauty/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/share/17cUKHTpWy/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 PENTSAK-BEAUTY · Alle Rechte vorbehalten</span>
+      <span>
+        <a href="#">Impressum</a> · <a href="#">Datenschutz</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Sticky CTA -->
+<div class="sticky-cta">
+  <a href="#booking" class="btn">Termin buchen</a>
+</div>
+
+<script>
+/* ============ MOBILE NAV ============ */
+const burger=document.getElementById('burger');
+const nav=document.getElementById('nav');
+burger.addEventListener('click',()=>nav.classList.toggle('is-open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('is-open')));
+
+/* ============ PRICE TABS ============ */
+document.querySelectorAll('.price-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const target = tab.dataset.priceTab;
+    document.querySelectorAll('.price-tab').forEach(t=>t.classList.toggle('is-active', t===tab));
+    document.querySelectorAll('.price-panel').forEach(p=>{
+      p.classList.toggle('is-active', p.dataset.pricePanel === target);
+    });
+  });
+});
+
+/* ============ DATA ============ */
+const SERVICES = {
+  wimpern: {
+    label: "Wimpern",
+    groups: [
+      { title: "1:1 Technik", items: [
+        { name: "Erstbehandlung", price: 125 },
+        { name: "Auffüllung ab 3. Woche", price: 65 },
+        { name: "Auffüllung ab 4. Woche", price: 75 },
+      ]},
+      { title: "2D Technik", items: [
+        { name: "Erstbehandlung", price: 145 },
+        { name: "Auffüllung ab 3. Woche", price: 79 },
+        { name: "Auffüllung ab 4. Woche", price: 89 },
+      ]},
+      { title: "3D Technik", items: [
+        { name: "Erstbehandlung", price: 159 },
+        { name: "Auffüllung ab 3. Woche", price: 85 },
+        { name: "Auffüllung ab 4. Woche", price: 95 },
+      ]},
+      { title: "4–6D Technik", items: [
+        { name: "Erstbehandlung", price: 195 },
+        { name: "Auffüllung ab 3. Woche", price: 95 },
+        { name: "Auffüllung ab 4. Woche", price: 105 },
+      ]},
+      { title: "Weitere", items: [
+        { name: "Wimpernentfernung", price: 40 },
+        { name: "Wimpernlaminierung", price: 72 },
+        { name: "Wimpern färben", price: 10 },
+        { name: "Augenbrauen zupfen", price: 12 },
+        { name: "Augenbrauen färben", price: 15 },
+      ]},
+    ]
+  },
+  manikuere: {
+    label: "Maniküre",
+    groups: [
+      { title: "Nagelmodellage", items: [
+        { name: "Nagelneumodellage mit Verlängerung", price: 110 },
+        { name: "Nagelneumodellage ohne Verlängerung", price: 90 },
+        { name: "Auffüllung Fremdarbeit", price: 80 },
+        { name: "Auffüllung (Gel)", price: 75 },
+        { name: "Ablösung (Gel und UV-Gel) mit Maniküre", price: 55 },
+      ]},
+      { title: "Maniküre", items: [
+        { name: "Maniküre (Classic)", price: 49 },
+        { name: "Maniküre mit Lack", price: 55 },
+        { name: "Maniküre mit UV-Lack (Schellack)", price: 70 },
+      ]},
+      { title: "Zusatz", items: [
+        { name: "Naturnagelverstärkung", price: 70 },
+        { name: "Reparatur pro Nagel", price: 10 },
+        { name: "Paraffinbad", price: 30 },
+      ]},
+    ]
+  },
+  pedikuere: {
+    label: "Pediküre",
+    groups: [
+      { title: "Fusspflege", items: [
+        { name: "Fusspflege Classic", price: 60 },
+        { name: "Fusspflege Premium", price: 85 },
+        { name: "Fusspflege Smart ohne Lack", price: 75 },
+        { name: "Fusspflege Smart Premium ohne Lack", price: 95 },
+      ]},
+      { title: "Zusatz", items: [
+        { name: "Paraffinbad", price: 40 },
+      ]},
+    ]
+  }
+};
+
+const TIMES = ["09:00","10:30","12:00","14:00","15:30","17:00","18:30"];
+
+/* ============ STATE ============ */
+const state = { step:1, cat:null, svc:null, svcGroup:null, date:null, time:null };
+
+/* ============ WIZARD NAV ============ */
+function goto(step){
+  const wiz = document.getElementById('wizard');
+
+  const doSwap = () => {
+    state.step = step;
+    document.querySelectorAll('[data-panel]').forEach(p=>{
+      p.classList.toggle('is-active', +p.dataset.panel === step);
+    });
+    document.querySelectorAll('[data-step-indicator]').forEach(s=>{
+      const n = +s.dataset.stepIndicator;
+      s.classList.toggle('is-active', n === step);
+      s.classList.toggle('is-done', n < step);
+    });
+  };
+
+  if (!wiz) { doSwap(); return; }
+
+  const rect = wiz.getBoundingClientRect();
+  // If the wizard top is already comfortably visible, swap immediately.
+  if (rect.top >= -5 && rect.top <= 120) {
+    doSwap();
+    return;
+  }
+
+  // Otherwise: scroll the wizard top into view FIRST, then swap panels
+  // only after the scroll finishes. Doing it in this order prevents the
+  // layout shift (caused by swapping a tall panel for a short one) from
+  // happening while the user is still scrolled into the middle/bottom of
+  // the old panel -- which would look like a sudden jump downward.
+  wiz.scrollIntoView({behavior:'smooth', block:'start'});
+
+  if ('onscrollend' in window) {
+    const onEnd = () => { doSwap(); window.removeEventListener('scrollend', onEnd); };
+    window.addEventListener('scrollend', onEnd, {once: true});
+    // Safety fallback in case scrollend never fires (e.g. user interferes)
+    setTimeout(()=>{ if(state.step !== step) doSwap(); }, 700);
+  } else {
+    // Fallback for older browsers without scrollend support
+    setTimeout(doSwap, 420);
+  }
+}
+document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>goto(state.step-1)));
+
+/* STEP 1 → category */
+document.querySelectorAll('.cat').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.cat').forEach(x=>x.classList.remove('is-selected'));
+    c.classList.add('is-selected');
+    state.cat = c.dataset.cat;
+    state.svc = null; state.svcGroup = null;
+    const btn = document.getElementById('next-1');
+    btn.disabled = false; btn.style.opacity = 1;
+  });
+});
+document.getElementById('next-1').addEventListener('click',()=>{
+  if(!state.cat) return;
+  renderServices(state.cat);
+  goto(2);
+});
+
+/* STEP 2 → services */
+function renderServices(cat){
+  const data = SERVICES[cat];
+  document.getElementById('svc-hint').textContent = `${data.label} · Wählen Sie Ihre Behandlung mit Preis.`;
+  const wrap = document.getElementById('svc-list');
+  wrap.innerHTML = data.groups.map(g => `
+    <div class="svc-group">
+      <div class="svc-group__title">${g.title}</div>
+      ${g.items.map(it => `
+        <div class="svc" data-svc="${it.name}" data-price="${it.price}" data-group="${g.title}">
+          <div class="svc__name">${it.name}<small>${data.label} · ${g.title}</small></div>
+          <div class="svc__price">${it.price} CHF</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+  wrap.querySelectorAll('.svc').forEach(s=>{
+    s.addEventListener('click',()=>{
+      wrap.querySelectorAll('.svc').forEach(x=>x.classList.remove('is-selected'));
+      s.classList.add('is-selected');
+      state.svc = { name: s.dataset.svc, price: +s.dataset.price };
+      state.svcGroup = s.dataset.group;
+      const btn = document.getElementById('next-2');
+      btn.disabled = false; btn.style.opacity = 1;
+    });
+  });
+  document.getElementById('next-2').disabled = true;
+  document.getElementById('next-2').style.opacity = .4;
+}
+document.getElementById('next-2').addEventListener('click',()=>{
+  if(!state.svc) return;
+  renderCalendar();
+  goto(3);
+});
+
+/* STEP 3 → calendar */
+let calMonth, calYear;
+const MONTHS = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+function renderCalendar(){
+  const now = new Date();
+  if(calMonth === undefined){ calMonth = now.getMonth(); calYear = now.getFullYear(); }
+  document.getElementById('cal-title').textContent = `${MONTHS[calMonth]} ${calYear}`;
+
+  const first = new Date(calYear, calMonth, 1);
+  const offset = (first.getDay()+6)%7; // Monday-first
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+
+  const days = document.getElementById('cal-days');
+  days.innerHTML = '';
+
+  // prev month tail
+  for(let i=offset; i>0; i--){
+    const d = document.createElement('div');
+    d.className='cal__day is-other';
+    d.textContent = prevDays - i + 1;
+    days.appendChild(d);
+  }
+  // current month
+  const today = new Date(); today.setHours(0,0,0,0);
+  for(let day=1; day<=daysInMonth; day++){
+    const date = new Date(calYear, calMonth, day);
+    const d = document.createElement('div');
+    d.className = 'cal__day';
+    d.textContent = day;
+
+    // Disable past + Sundays (just for demo)
+    const isPast = date < today;
+    const isSunday = date.getDay()===0;
+    if(isPast || isSunday){
+      d.classList.add('is-disabled');
+    } else {
+      d.addEventListener('click',()=>{
+        days.querySelectorAll('.cal__day').forEach(x=>x.classList.remove('is-selected'));
+        d.classList.add('is-selected');
+        state.date = date;
+        renderTimes();
+      });
+    }
+    if(+date === +today) d.classList.add('is-today');
+    if(state.date && +date === +state.date) d.classList.add('is-selected');
+    days.appendChild(d);
+  }
+  // next month head
+  const total = offset + daysInMonth;
+  const tail = (7 - total%7) % 7;
+  for(let i=1; i<=tail; i++){
+    const d = document.createElement('div');
+    d.className='cal__day is-other';
+    d.textContent = i;
+    days.appendChild(d);
+  }
+}
+document.getElementById('cal-prev').addEventListener('click',()=>{
+  calMonth--; if(calMonth<0){ calMonth=11; calYear--; }
+  renderCalendar();
+});
+document.getElementById('cal-next').addEventListener('click',()=>{
+  calMonth++; if(calMonth>11){ calMonth=0; calYear++; }
+  renderCalendar();
+});
+function fmtDate(d){
+  const wd = ["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()];
+  return `${wd}, ${d.getDate()}. ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function renderTimes(){
+  if(!state.date) return;
+  document.getElementById('times-date').textContent = fmtDate(state.date);
+  const grid = document.getElementById('times-grid');
+  // Pseudo-Verfügbarkeit: 1-2 zufällige Zeiten als belegt markieren basierend auf Datum
+  const seed = state.date.getDate() % 5;
+  grid.innerHTML = TIMES.map((t,i)=>{
+    const disabled = (i+seed)%4 === 0;
+    return `<button class="time ${disabled?'is-disabled':''}" data-time="${t}" ${disabled?'disabled':''}>${t}</button>`;
+  }).join('');
+  grid.querySelectorAll('.time:not(.is-disabled)').forEach(b=>{
+    b.addEventListener('click',()=>{
+      grid.querySelectorAll('.time').forEach(x=>x.classList.remove('is-selected'));
+      b.classList.add('is-selected');
+      state.time = b.dataset.time;
+      const btn = document.getElementById('next-3');
+      btn.disabled = false; btn.style.opacity = 1;
+    });
+  });
+  document.getElementById('next-3').disabled = true;
+  document.getElementById('next-3').style.opacity = .4;
+}
+document.getElementById('next-3').addEventListener('click',()=>{
+  if(!state.date || !state.time) return;
+  // Fill summary
+  document.getElementById('sum-cat').textContent = SERVICES[state.cat].label;
+  document.getElementById('sum-svc').textContent = `${state.svc.name} (${state.svcGroup})`;
+  document.getElementById('sum-when').textContent = `${fmtDate(state.date)} · ${state.time} Uhr`;
+  document.getElementById('sum-price').textContent = `${state.svc.price} CHF`;
+  goto(4);
+});
+
+/* STEP 4 → confirm */
+document.getElementById('confirm').addEventListener('click',()=>{
+  const form = document.getElementById('contact-form');
+  if(!form.checkValidity()){ form.reportValidity(); return; }
+  // Copy summary into success panel
+  document.getElementById('sum2-cat').textContent = document.getElementById('sum-cat').textContent;
+  document.getElementById('sum2-svc').textContent = document.getElementById('sum-svc').textContent;
+  document.getElementById('sum2-when').textContent = document.getElementById('sum-when').textContent;
+  document.getElementById('sum2-price').textContent = document.getElementById('sum-price').textContent;
+  goto(5);
+});
+
+/* RESTART */
+document.getElementById('restart').addEventListener('click',()=>{
+  // reset state
+  state.cat=null; state.svc=null; state.svcGroup=null; state.date=null; state.time=null;
+  document.querySelectorAll('.cat').forEach(x=>x.classList.remove('is-selected'));
+  document.getElementById('contact-form').reset();
+  document.getElementById('next-1').disabled = true; document.getElementById('next-1').style.opacity=.4;
+  document.getElementById('next-2').disabled = true; document.getElementById('next-2').style.opacity=.4;
+  document.getElementById('next-3').disabled = true; document.getElementById('next-3').style.opacity=.4;
+  document.getElementById('svc-list').innerHTML = '';
+  document.getElementById('times-date').textContent = 'Bitte Datum wählen';
+  document.getElementById('times-grid').innerHTML = '<span style="grid-column:1/-1;color:#a89c8a;font-size:13px">Wählen Sie zuerst ein Datum links.</span>';
+  goto(1);
+});
+</script>
+
+</body>
+</html>
